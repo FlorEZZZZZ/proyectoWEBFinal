@@ -70,7 +70,7 @@
                                 @foreach ($fichas as $ficha)
                                     <option value="{{ $ficha->NIS }}"
                                         {{ old('tbl_fichadecaracterizacion_NIS', $programa->tbl_fichadecaracterizacion_NIS) == $ficha->NIS ? 'selected' : '' }}>
-                                        Ficha #{{ $ficha->NIS }} - {{ $ficha->Denominacion }}
+                                        Ficha #{{ $ficha->Codigo }} - {{ $ficha->Denominacion }}
                                         (Cupo: {{ $ficha->Cupo }})
                                     </option>
                                 @endforeach

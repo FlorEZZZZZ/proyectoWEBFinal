@@ -1,46 +1,24 @@
 <?php
 
-/**
- * Created by Reliese Model.
- */
-
 namespace App\Models;
 
-use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 
-/**
- * Class Instructore
- *
- * @property int $NIS
- * @property int $NumDoc
- * @property string $Nombres
- * @property string $Apellidos
- * @property string $Direccion
- * @property string $Telefono
- * @property string $CorreoInstitucional
- * @property string $CorreoPersonal
- * @property int $Sexo
- * @property Carbon $FechaNac
- * @property int $tbl_tiposdocumentos_nis
- * @property int $tbl_eps_nis
- * @property Carbon|null $created_at
- * @property Carbon|null $updated_at
- * @property Ep $ep
- * @property Tiposdocumento $tiposdocumento
- */
 class Instructore extends Model
 {
-    protected $table = 'tbl_instructores';
-
+    protected $table      = 'tbl_instructores';
     protected $primaryKey = 'NIS';
+    public    $incrementing = true;
+    protected $keyType    = 'int';
+    public    $timestamps = false;
 
     protected $casts = [
-        'NumDoc' => 'int',
-        'Sexo' => 'int',
-        'FechaNac' => 'datetime',
-        'tbl_tiposdocumentos_nis' => 'int',
-        'tbl_eps_nis' => 'int',
+        'NumDoc'                       => 'int',
+        'Sexo'                         => 'int',
+        'FechaNac'                     => 'date',
+        'tbl_tiposdocumentos_NIS'      => 'int',
+        'tbl_eps_NIS'                  => 'int',
+        'tbl_rolesadministrativos_NIS' => 'int',
     ];
 
     protected $fillable = [
@@ -53,17 +31,23 @@ class Instructore extends Model
         'CorreoPersonal',
         'Sexo',
         'FechaNac',
-        'tbl_tiposdocumentos_nis',
-        'tbl_eps_nis',
+        'tbl_tiposdocumentos_NIS',
+        'tbl_eps_NIS',
+        'tbl_rolesadministrativos_NIS',
     ];
 
     public function eps()
     {
-        return $this->belongsTo(Eps::class, 'tbl_eps_nis');
+        return $this->belongsTo(Eps::class, 'tbl_eps_NIS', 'NIS');
     }
 
     public function tiposdocumento()
     {
-        return $this->belongsTo(Tiposdocumento::class, 'tbl_tiposdocumentos_nis');
+        return $this->belongsTo(Tiposdocumento::class, 'tbl_tiposdocumentos_NIS', 'NIS');
+    }
+
+    public function rolesadministrativo()
+    {
+        return $this->belongsTo(Rolesadministrativo::class, 'tbl_rolesadministrativos_NIS', 'NIS');
     }
 }

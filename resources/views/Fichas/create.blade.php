@@ -53,8 +53,9 @@
                             @error('Cupo')
                                 <span class="invalid-feedback">{{ $message }}</span>
                             @enderror
-                        </div>>
+                        </div>
 
+    
                         {{-- Fecha Inicio --}}
                         <div class="form-group">
                             <label>Fecha Inicio *</label>

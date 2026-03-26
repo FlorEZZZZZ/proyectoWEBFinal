@@ -2,12 +2,9 @@
 
 @section('title', 'Crear Regional')
 
-
 @section('content_header')
     <h1>Crear Nueva Regional</h1>
 @stop
-
-
 
 @section('content')
 
@@ -24,62 +21,42 @@
 
                     <div class="card-body">
 
-
                         <div class="form-group">
-                            <label for="Codigo">Código *</label>
-                            <input type="number" class="form-control @error('Codigo') is-invalid @enderror" id="Codigo"
+                            <label>Código *</label>
+                            <input type="number" class="form-control @error('Codigo') is-invalid @enderror"
                                 name="Codigo" value="{{ old('Codigo') }}" required>
-
                             @error('Codigo')
-                                <span class="invalid-feedback">
-                                    {{ $message }}
-                                </span>
+                                <span class="invalid-feedback">{{ $message }}</span>
                             @enderror
                         </div>
 
-
                         <div class="form-group">
-                            <label for="Denominacion">Denominación *</label>
+                            <label>Denominación *</label>
                             <input type="text" class="form-control @error('Denominacion') is-invalid @enderror"
-                                id="Denominacion" name="Denominacion" value="{{ old('Denominacion') }}" required>
-
+                                name="Denominacion" value="{{ old('Denominacion') }}" required>
                             @error('Denominacion')
-                                <span class="invalid-feedback">
-                                    {{ $message }}
-                                </span>
+                                <span class="invalid-feedback">{{ $message }}</span>
                             @enderror
                         </div>
 
-
                         <div class="form-group">
-                            <label for="Observaciones">Observaciones</label>
-                            <textarea class="form-control @error('Observaciones') is-invalid @enderror" id="Observaciones" name="Observaciones"
-                                rows="3">{{ old('Observaciones') }}</textarea>
-
+                            <label>Observaciones</label>
+                            <textarea class="form-control @error('Observaciones') is-invalid @enderror"
+                                name="Observaciones" rows="3">{{ old('Observaciones') }}</textarea>
                             @error('Observaciones')
-                                <span class="invalid-feedback">
-                                    {{ $message }}
-                                </span>
+                                <span class="invalid-feedback">{{ $message }}</span>
                             @enderror
                         </div>
 
                     </div>
 
-
                     <div class="card-footer d-flex justify-content-between">
-                        <a href="{{ route('regionales.index') }}" class="btn btn-secondary">
-                            Cancelar
-                        </a>
-
-                        <button type="submit" class="btn btn-primary">
-                            Guardar Regional
-                        </button>
+                        <a href="{{ route('regionales.index') }}" class="btn btn-secondary">Cancelar</a>
+                        <button type="submit" class="btn btn-primary">Guardar Regional</button>
                     </div>
 
                 </form>
-
             </div>
-
         </div>
     </div>
 

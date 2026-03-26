@@ -20,23 +20,26 @@
 
                     <div class="form-group">
                         <label>NIS:</label>
-                        <input type="text" class="form-control" value="{{ $tiposdocumento->nis }}" disabled>
+                        <input type="text" class="form-control" value="{{ $tiposdocumento->NIS }}" disabled>
                     </div>
 
                     <div class="form-group">
                         <label>Denominación:</label>
-                        <input type="text" class="form-control" value="{{ $tiposdocumento->denominacion }}" disabled>
+                        <input type="text" class="form-control" value="{{ $tiposdocumento->Denominacion }}" disabled>
                     </div>
 
                     <div class="form-group">
                         <label>Observaciones:</label>
-                        <textarea class="form-control" rows="3" disabled>{{ $tiposdocumento->observaciones }}</textarea>
+                        <textarea class="form-control" rows="3" disabled>{{ $tiposdocumento->Observaciones ?? '' }}</textarea>
                     </div>
 
                 </div>
 
                 <div class="card-footer d-flex justify-content-between">
                     <a href="{{ route('tiposdocumento.index') }}" class="btn btn-secondary">Volver</a>
+                    <a href="{{ route('tiposdocumento.edit', $tiposdocumento->NIS) }}" class="btn btn-warning">
+                        <i class="fas fa-edit"></i> Editar
+                    </a>
                 </div>
 
             </div>

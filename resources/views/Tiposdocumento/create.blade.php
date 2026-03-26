@@ -21,24 +21,22 @@
 
                     <div class="card-body">
 
-                        {{-- Denominación --}}
                         <div class="form-group">
                             <label>Denominación *</label>
-                            <input type="text" name="denominacion"
-                                class="form-control @error('denominacion') is-invalid @enderror"
-                                value="{{ old('denominacion') }}" required>
-
-                            @error('denominacion')
+                            <input type="text" name="Denominacion"
+                                class="form-control @error('Denominacion') is-invalid @enderror"
+                                value="{{ old('Denominacion') }}" required>
+                            @error('Denominacion')
                                 <span class="invalid-feedback">{{ $message }}</span>
                             @enderror
                         </div>
 
-                        {{-- Observaciones --}}
                         <div class="form-group">
                             <label>Observaciones</label>
-                            <textarea name="observaciones" class="form-control @error('observaciones') is-invalid @enderror" rows="3">{{ old('observaciones') }}</textarea>
-
-                            @error('observaciones')
+                            <textarea name="Observaciones"
+                                class="form-control @error('Observaciones') is-invalid @enderror"
+                                rows="3">{{ old('Observaciones') }}</textarea>
+                            @error('Observaciones')
                                 <span class="invalid-feedback">{{ $message }}</span>
                             @enderror
                         </div>
@@ -52,32 +50,30 @@
 
                 </form>
             </div>
-
         </div>
     </div>
 @stop
 
 @section('js')
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    <script>
-        document.addEventListener("DOMContentLoaded", function() {
-            document.querySelectorAll('.form-guardar').forEach(form => {
-                form.addEventListener('submit', function(e) {
-                    if (!form.checkValidity()) return;
-                    e.preventDefault();
-
-                    Swal.fire({
-                        title: '¿Deseas guardar?',
-                        text: "Se registrará el nuevo tipo de documento.",
-                        icon: 'question',
-                        showCancelButton: true,
-                        confirmButtonText: 'Sí, guardar',
-                        cancelButtonText: 'Cancelar'
-                    }).then((result) => {
-                        if (result.isConfirmed) form.submit();
-                    });
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        document.querySelectorAll('.form-guardar').forEach(form => {
+            form.addEventListener('submit', function(e) {
+                if (!form.checkValidity()) return;
+                e.preventDefault();
+                Swal.fire({
+                    title: '¿Deseas guardar?',
+                    text: "Se registrará el nuevo tipo de documento.",
+                    icon: 'question',
+                    showCancelButton: true,
+                    confirmButtonText: 'Sí, guardar',
+                    cancelButtonText: 'Cancelar'
+                }).then((result) => {
+                    if (result.isConfirmed) form.submit();
                 });
             });
         });
-    </script>
+    });
+</script>
 @stop

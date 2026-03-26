@@ -1,42 +1,34 @@
 <?php
 
-/**
- * Created by Reliese Model.
- */
-
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
 class Eps extends Model
 {
-    protected $table = 'tbl_eps';
-
-    protected $primaryKey = 'nis';
-
-    public $incrementing = true;
-
-    protected $keyType = 'int';
-
-    public $timestamps = true;
+    protected $table      = 'tbl_eps';
+    protected $primaryKey = 'NIS';
+    public    $incrementing = true;             // ← corregido: ahora es AUTO_INCREMENT
+    protected $keyType    = 'int';
+    public    $timestamps = true;
 
     protected $casts = [
-        'numdoc' => 'int',
+        'NumDoc' => 'int',
     ];
 
     protected $fillable = [
-        'numdoc',
-        'denominacion',
-        'observaciones',
+        'NumDoc',                               // ← NIS quitado: es autoincremental
+        'Denominacion',
+        'Observaciones',
     ];
 
     public function aprendices()
     {
-        return $this->hasMany(Aprendice::class, 'tbl_eps_nis');
+        return $this->hasMany(Aprendice::class, 'tbl_eps_NIS', 'NIS');  // ← corregido: era _nis
     }
 
     public function instructores()
     {
-        return $this->hasMany(Instructore::class, 'tbl_eps_nis');
+        return $this->hasMany(Instructore::class, 'tbl_eps_NIS', 'NIS'); // ← corregido: era _nis
     }
 }

@@ -1,28 +1,23 @@
 <?php
 
-/**
- * Created by Reliese Model.
- */
-
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
 class Fichadecaracterizacion extends Model
 {
-    protected $table = 'tbl_fichadecaracterizacion';
-
+    protected $table      = 'tbl_fichadecaracterizacion';
     protected $primaryKey = 'NIS';
-
-    public $incrementing = true;
-
-    public  $timestamps = true;
+    public    $incrementing = true;
+    protected $keyType    = 'int';                  // ← agregado
+    public    $timestamps = true;
 
     protected $casts = [
-        'Codigo' => 'int',
-        'Cupo' => 'int',
-        'FechaInicio' => 'date',
-        'FechaFin' => 'date',
+        'Codigo'                   => 'int',
+        'Cupo'                     => 'int',
+        'FechaInicio'              => 'date',
+        'FechaFin'                 => 'date',
+        'tbl_centrodeformacion_NIS' => 'int',
     ];
 
     protected $fillable = [
@@ -32,10 +27,24 @@ class Fichadecaracterizacion extends Model
         'FechaInicio',
         'FechaFin',
         'Observaciones',
+        'tbl_centrodeformacion_NIS',
     ];
 
-    public function programasdeformacions()
+    public function centrodeformacion()             // ← renombrado: era 'centro', más consistente
     {
-        return $this->hasMany(Programasdeformacion::class, 'tbl_fichadecaracterizacion_NIS');
+        return $this->belongsTo(
+            Centrodeformacion::class,
+            'tbl_centrodeformacion_NIS',
+            'NIS'
+        );
+    }
+
+    public function programasdeformacion()          // ← renombrado: era 'programasdeformacions'
+    {
+        return $this->hasMany(
+            Programasdeformacion::class,
+            'tbl_fichadecaracterizacion_NIS',
+            'NIS'
+        );
     }
 }

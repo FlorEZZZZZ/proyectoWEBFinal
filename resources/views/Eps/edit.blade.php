@@ -16,36 +16,35 @@
                     <h3 class="card-title">Formulario de Edición</h3>
                 </div>
 
-                <form action="{{ route('eps.update', $ep->nis) }}" method="POST">
+                <form action="{{ route('eps.update', $ep->NIS) }}" method="POST">
                     @csrf
                     @method('PUT')
 
                     <div class="card-body">
 
                         <div class="form-group">
-                            <label for="numdoc">Número Documento *</label>
-                            <input type="number" class="form-control @error('numdoc') is-invalid @enderror" id="numdoc"
-                                name="numdoc" value="{{ old('numdoc', $ep->numdoc) }}" required>
-                            @error('numdoc')
+                            <label>Número Documento *</label>
+                            <input type="number" class="form-control @error('NumDoc') is-invalid @enderror"
+                                name="NumDoc" value="{{ old('NumDoc', $ep->NumDoc) }}" required>
+                            @error('NumDoc')
                                 <span class="invalid-feedback">{{ $message }}</span>
                             @enderror
                         </div>
 
                         <div class="form-group">
-                            <label for="denominacion">Denominación *</label>
-                            <input type="text" class="form-control @error('denominacion') is-invalid @enderror"
-                                id="denominacion" name="denominacion" value="{{ old('denominacion', $ep->denominacion) }}"
-                                required>
-                            @error('denominacion')
+                            <label>Denominación *</label>
+                            <input type="text" class="form-control @error('Denominacion') is-invalid @enderror"
+                                name="Denominacion" value="{{ old('Denominacion', $ep->Denominacion) }}" required>
+                            @error('Denominacion')
                                 <span class="invalid-feedback">{{ $message }}</span>
                             @enderror
                         </div>
 
                         <div class="form-group">
-                            <label for="observaciones">Observaciones *</label>
-                            <textarea class="form-control @error('observaciones') is-invalid @enderror" id="observaciones" name="observaciones"
-                                rows="3" required>{{ old('observaciones', $ep->observaciones) }}</textarea>
-                            @error('observaciones')
+                            <label>Observaciones</label>
+                            <textarea class="form-control @error('Observaciones') is-invalid @enderror"
+                                name="Observaciones" rows="3">{{ old('Observaciones', $ep->Observaciones) }}</textarea>
+                            @error('Observaciones')
                                 <span class="invalid-feedback">{{ $message }}</span>
                             @enderror
                         </div>
@@ -58,9 +57,7 @@
                     </div>
 
                 </form>
-
             </div>
-
         </div>
     </div>
 

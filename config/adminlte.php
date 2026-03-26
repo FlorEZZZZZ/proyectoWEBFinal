@@ -299,161 +299,115 @@ return [
     */
 
     'menu' => [
-        // Navbar items:
-        [
-            'type' => 'navbar-search',
-            'text' => 'search',
-            'topnav_right' => true,
-        ],
-        [
-            'type' => 'fullscreen-widget',
-            'topnav_right' => true,
-        ],
-
-        // Sidebar items:
-        [
-            'type' => 'sidebar-menu-search',
-            'text' => 'search',
-        ],
-        [
-            'text' => 'blog',
-            'url' => 'admin/blog',
-            'can' => 'manage-blog',
-        ],
-        [
-            'text' => 'Aprendices',
-            'url' => 'aprendices',
-            'icon' => 'fas fa-user-graduate',
-        ],
-        [
-            'text' => 'Archivos',
-            'url'  => 'archivos',
-            'icon' => 'fas fa-folder-open',
-        ],
-        [
-            'text' => 'Centro de Formación',
-            'url' => 'centros',
-            'icon' => 'fas fa-building',
-        ],
-
-        [
-            'text' => 'Ente Conformador',
-            'url' => 'enteconformador',
-            'icon' => 'fas fa-sitemap',
-        ],
-        [
-            'text' => 'EPS',
-            'url' => 'eps',
-            'icon' => 'fas fa-sitemap',
-        ],
-
-        [
-            'text' => 'Ficha de caracterización',
-            'url' => 'Fichas',
-            'icon' => 'fas fa-id-card',
-        ],
-
-        [
-            'text' => 'Instructores',
-            'url' => 'instructores',
-            'icon' => 'fas fa-chalkboard-teacher',
-        ],
-
-        [
-            'text' => 'Programas de Formación',
-            'url' => 'programas',
-            'icon' => 'fas fa-book-open',
-        ],
-
-        [
-            'text' => 'Regionales',
-            'url' => 'regionales',
-            'icon' => 'fas fa-map-marked-alt',
-        ],
-
-        [
-            'text' => 'Roles Administrativos',
-            'url' => 'rolesadministrativos',
-            'icon' => 'fas fa-user-shield',
-        ],
-
-        [
-            'text' => 'Tipos de Documentos',
-            'url' => 'tiposdocumento',
-            'icon' => 'fas fa-file-alt',
-        ],
-        [
-            'text' => 'Usuarios',
-            'url' => 'usuarios',
-            'icon' => 'fas fa-users',
-        ],
-
-        ['header' => 'account_settings'],
-        [
-            'text' => 'profile',
-            'url' => 'admin/settings',
-            'icon' => 'fas fa-fw fa-user',
-        ],
-        [
-            'text' => 'change_password',
-            'url' => 'admin/settings',
-            'icon' => 'fas fa-fw fa-lock',
-        ],
-        [
-            'text' => 'multilevel',
-            'icon' => 'fas fa-fw fa-share',
-            'submenu' => [
-                [
-                    'text' => 'level_one',
-                    'url' => '#',
-                ],
-                [
-                    'text' => 'level_one',
-                    'url' => '#',
-                    'submenu' => [
-                        [
-                            'text' => 'level_two',
-                            'url' => '#',
-                        ],
-                        [
-                            'text' => 'level_two',
-                            'url' => '#',
-                            'submenu' => [
-                                [
-                                    'text' => 'level_three',
-                                    'url' => '#',
-                                ],
-                                [
-                                    'text' => 'level_three',
-                                    'url' => '#',
-                                ],
-                            ],
-                        ],
-                    ],
-                ],
-                [
-                    'text' => 'level_one',
-                    'url' => '#',
-                ],
-            ],
-        ],
-        ['header' => 'labels'],
-        [
-            'text' => 'important',
-            'icon_color' => 'red',
-            'url' => '#',
-        ],
-        [
-            'text' => 'warning',
-            'icon_color' => 'yellow',
-            'url' => '#',
-        ],
-        [
-            'text' => 'information',
-            'icon_color' => 'cyan',
-            'url' => '#',
-        ],
+    // Navbar items
+    [
+        'type'         => 'navbar-search',
+        'text'         => 'search',
+        'topnav_right' => true,
     ],
+    [
+        'type'         => 'fullscreen-widget',
+        'topnav_right' => true,
+    ],
+
+    // Sidebar search
+    [
+        'type' => 'sidebar-menu-search',
+        'text' => 'search',
+    ],
+
+    // ── MÓDULOS DEL SISTEMA ─────────────────────────────────────
+    ['header' => 'GESTIÓN ACADÉMICA'],
+
+    [
+        'text' => 'Aprendices',
+        'url'  => 'aprendices',
+        'icon' => 'fas fa-user-graduate',
+    ],
+    [
+        'text' => 'Instructores',
+        'url'  => 'instructores',
+        'icon' => 'fas fa-chalkboard-teacher',
+    ],
+    [
+        'text' => 'Programas de Formación',
+        'url'  => 'programas',
+        'icon' => 'fas fa-book-open',
+    ],
+    [
+        'text' => 'Ficha de Caracterización',
+        'url'  => 'Fichas',
+        'icon' => 'fas fa-id-card',
+    ],
+
+    ['header' => 'ORGANIZACIÓN'],
+
+    [
+        'text' => 'Centro de Formación',
+        'url'  => 'centros',
+        'icon' => 'fas fa-building',
+    ],
+    [
+        'text' => 'Regionales',
+        'url'  => 'regionales',
+        'icon' => 'fas fa-map-marked-alt',
+    ],
+    [
+        'text' => 'Ente Conformador',
+        'url'  => 'enteconformador',
+        'icon' => 'fas fa-sitemap',
+    ],
+    [
+        'text' => 'EPS',
+        'url'  => 'eps',
+        'icon' => 'fas fa-heartbeat',
+    ],
+    [
+        'text' => 'Tipos de Documentos',
+        'url'  => 'tiposdocumento',
+        'icon' => 'fas fa-file-alt',
+    ],
+
+    ['header' => 'ARCHIVOS Y COMUNICACIONES'],
+
+    [
+        'text' => 'Archivos',
+        'url'  => 'archivos',
+        'icon' => 'fas fa-folder-open',
+    ],
+    [
+        'text' => 'Correos',
+        'url'  => 'correos',
+        'icon' => 'fas fa-envelope',
+    ],
+
+    ['header' => 'ADMINISTRACIÓN'],
+
+    [
+        'text' => 'Usuarios',
+        'url'  => 'usuarios',
+        'icon' => 'fas fa-users',
+    ],
+    [
+        'text' => 'Roles Administrativos',
+        'url'  => 'rolesadministrativos',
+        'icon' => 'fas fa-user-shield',
+    ],
+
+    // ── CUENTA ──────────────────────────────────────────────────
+    ['header' => 'ACCOUNT SETTINGS'],
+
+    [
+        'text' => 'Profile',
+        'url'  => 'admin/settings',
+        'icon' => 'fas fa-fw fa-user',
+    ],
+    [
+        'text' => 'Change Password',
+        'url'  => 'admin/settings',
+        'icon' => 'fas fa-fw fa-lock',
+    ],
+],
 
     /*
     |--------------------------------------------------------------------------

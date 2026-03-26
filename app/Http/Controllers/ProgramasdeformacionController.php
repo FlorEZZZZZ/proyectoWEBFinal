@@ -9,24 +9,16 @@ use RealRashid\SweetAlert\Facades\Alert;
 
 class ProgramasdeformacionController extends Controller
 {
-    /**
-     * Listado
-     */
     public function index()
     {
-        $programas = Programasdeformacion::with([
-            'fichadecaracterizacion',
-            'aprendices',
-        ])
+        $programas = Programasdeformacion::with(['fichadecaracterizacion'])
+            ->withCount('aprendices')
             ->orderBy('NIS')
             ->paginate(10);
 
         return view('programas.index', compact('programas'));
     }
 
-    /**
-     * Formulario creación
-     */
     public function create()
     {
         $fichas = Fichadecaracterizacion::all();
@@ -34,15 +26,12 @@ class ProgramasdeformacionController extends Controller
         return view('programas.create', compact('fichas'));
     }
 
-    /**
-     * Guardar registro
-     */
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'Codigo' => 'required|integer|unique:tbl_programasdeformacion,Codigo',
-            'Denominacion' => 'required|string|max:100',
-            'Observaciones' => 'nullable|string|max:500',
+            'Codigo'                        => 'required|integer|unique:tbl_programasdeformacion,Codigo',
+            'Denominacion'                  => 'required|string|max:100',
+            'Observaciones'                 => 'nullable|string|max:500',
             'tbl_fichadecaracterizacion_NIS' => 'required|integer|exists:tbl_fichadecaracterizacion,NIS',
         ]);
 
@@ -53,22 +42,13 @@ class ProgramasdeformacionController extends Controller
         return redirect()->route('programas.index');
     }
 
-    /**
-     * Mostrar detalle
-     */
     public function show(Programasdeformacion $programa)
     {
-        $programa->load([
-            'fichadecaracterizacion',
-            'aprendices',
-        ]);
+        $programa->load(['fichadecaracterizacion', 'aprendices']);
 
         return view('programas.show', compact('programa'));
     }
 
-    /**
-     * Formulario edición
-     */
     public function edit(Programasdeformacion $programa)
     {
         $fichas = Fichadecaracterizacion::all();
@@ -76,15 +56,12 @@ class ProgramasdeformacionController extends Controller
         return view('programas.edit', compact('programa', 'fichas'));
     }
 
-    /**
-     * Actualizar registro
-     */
     public function update(Request $request, Programasdeformacion $programa)
     {
         $validated = $request->validate([
-            'Codigo' => 'required|integer|unique:tbl_programasdeformacion,Codigo,'.$programa->NIS.',NIS',
-            'Denominacion' => 'required|string|max:100',
-            'Observaciones' => 'nullable|string|max:500',
+            'Codigo'                        => 'required|integer|unique:tbl_programasdeformacion,Codigo,' . $programa->NIS . ',NIS',
+            'Denominacion'                  => 'required|string|max:100',
+            'Observaciones'                 => 'nullable|string|max:500',
             'tbl_fichadecaracterizacion_NIS' => 'required|integer|exists:tbl_fichadecaracterizacion,NIS',
         ]);
 
@@ -95,15 +72,10 @@ class ProgramasdeformacionController extends Controller
         return redirect()->route('programas.index');
     }
 
-    /**
-     * Eliminar registro
-     */
     public function destroy(Programasdeformacion $programa)
     {
-        // Verificar si tiene aprendices asociados
         if ($programa->aprendices()->count() > 0) {
             Alert::warning('No se puede eliminar', 'Este programa tiene aprendices asociados. Reasígnalos antes de eliminar.');
-
             return redirect()->route('programas.index');
         }
 

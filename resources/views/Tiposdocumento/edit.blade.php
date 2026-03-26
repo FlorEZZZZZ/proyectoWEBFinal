@@ -4,7 +4,7 @@
 @section('title', 'Editar Tipo de Documento')
 
 @section('content_header')
-    <h1>Editar Tipo de Documento #{{ $tiposdocumento->nis }}</h1>
+    <h1>Editar Tipo de Documento #{{ $tiposdocumento->NIS }}</h1>
 @stop
 
 @section('content')
@@ -18,37 +18,32 @@
                 </div>
 
                 <form action="{{ route('tiposdocumento.update', $tiposdocumento) }}" method="POST" class="form-guardar">
-
                     @csrf
                     @method('PUT')
 
                     <div class="card-body">
 
-                        {{-- NIS (solo lectura) --}}
                         <div class="form-group">
                             <label>NIS</label>
-                            <input type="text" name="nis" class="form-control"
-                                value="{{ old('nis', $tiposdocumento->nis) }}" readonly>
+                            <input type="text" class="form-control"
+                                value="{{ $tiposdocumento->NIS }}" readonly>
                         </div>
 
-                        {{-- Denominación --}}
                         <div class="form-group">
                             <label>Denominación *</label>
-                            <input type="text" name="denominacion"
-                                class="form-control @error('denominacion') is-invalid @enderror"
-                                value="{{ old('denominacion', $tiposdocumento->denominacion) }}" required>
-
-                            @error('denominacion')
+                            <input type="text" name="Denominacion"
+                                class="form-control @error('Denominacion') is-invalid @enderror"
+                                value="{{ old('Denominacion', $tiposdocumento->Denominacion) }}" required>
+                            @error('Denominacion')
                                 <span class="invalid-feedback">{{ $message }}</span>
                             @enderror
                         </div>
 
-                        {{-- Observaciones --}}
                         <div class="form-group">
                             <label>Observaciones</label>
-                            <textarea name="observaciones" rows="3" class="form-control @error('observaciones') is-invalid @enderror">{{ old('observaciones', $tiposdocumento->observaciones) }}</textarea>
-
-                            @error('observaciones')
+                            <textarea name="Observaciones" rows="3"
+                                class="form-control @error('Observaciones') is-invalid @enderror">{{ old('Observaciones', $tiposdocumento->Observaciones) }}</textarea>
+                            @error('Observaciones')
                                 <span class="invalid-feedback">{{ $message }}</span>
                             @enderror
                         </div>
@@ -56,13 +51,8 @@
                     </div>
 
                     <div class="card-footer d-flex justify-content-between">
-                        <a href="{{ route('tiposdocumento.index') }}" class="btn btn-secondary">
-                            Cancelar
-                        </a>
-
-                        <button type="submit" class="btn btn-warning">
-                            Actualizar Tipo de Documento
-                        </button>
+                        <a href="{{ route('tiposdocumento.index') }}" class="btn btn-secondary">Cancelar</a>
+                        <button type="submit" class="btn btn-warning">Actualizar Tipo de Documento</button>
                     </div>
 
                 </form>
@@ -73,32 +63,25 @@
 @stop
 
 @section('js')
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-
-    <script>
-        document.addEventListener("DOMContentLoaded", function() {
-            document.querySelectorAll('.form-guardar').forEach(form => {
-                form.addEventListener('submit', function(e) {
-
-                    if (!form.checkValidity()) return;
-
-                    e.preventDefault();
-
-                    Swal.fire({
-                        title: '¿Deseas actualizar?',
-                        text: "Se modificarán los datos del tipo de documento.",
-                        icon: 'question',
-                        showCancelButton: true,
-                        confirmButtonText: 'Sí, actualizar',
-                        cancelButtonText: 'Cancelar'
-                    }).then((result) => {
-                        if (result.isConfirmed) {
-                            form.submit();
-                        }
-                    });
-
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        document.querySelectorAll('.form-guardar').forEach(form => {
+            form.addEventListener('submit', function(e) {
+                if (!form.checkValidity()) return;
+                e.preventDefault();
+                Swal.fire({
+                    title: '¿Deseas actualizar?',
+                    text: "Se modificarán los datos del tipo de documento.",
+                    icon: 'question',
+                    showCancelButton: true,
+                    confirmButtonText: 'Sí, actualizar',
+                    cancelButtonText: 'Cancelar'
+                }).then((result) => {
+                    if (result.isConfirmed) form.submit();
                 });
             });
         });
-    </script>
+    });
+</script>
 @stop

@@ -1,12 +1,10 @@
 <?php
 
-// app/Http/Controllers/RegionaleController.php
-
 namespace App\Http\Controllers;
 
 use App\Models\Regionale;
 use Illuminate\Http\Request;
-use RealRashid\SweetAlert\Facades\Alert; 
+use RealRashid\SweetAlert\Facades\Alert;
 
 class RegionalesController extends Controller
 {
@@ -25,18 +23,15 @@ class RegionalesController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'Codigo' => 'required|integer',
-            'Denominacion' => 'required|string|max:255',
+            'Codigo'        => 'required|integer',
+            'Denominacion'  => 'required|string|max:255',
             'Observaciones' => 'nullable|string',
         ]);
 
-        // Crear registro
         Regionale::create($validated);
 
-        // Mostrar alerta de éxito
         Alert::success('Muy Bien', 'Regional creada exitosamente.');
 
-        // Redirigir al listado
         return redirect()->route('regionales.index');
     }
 
@@ -53,22 +48,24 @@ class RegionalesController extends Controller
     public function update(Request $request, Regionale $regionale)
     {
         $validated = $request->validate([
-            'Codigo' => 'required|integer',
-            'Denominacion' => 'required|string|max:255',
+            'Codigo'        => 'required|integer',
+            'Denominacion'  => 'required|string|max:255',
             'Observaciones' => 'nullable|string',
         ]);
 
         $regionale->update($validated);
 
-        return redirect()->route('regionales.index')
-            ->with('success', 'Regional actualizada exitosamente.');
+        Alert::success('Muy Bien', 'Regional actualizada exitosamente.');
+
+        return redirect()->route('regionales.index');
     }
 
     public function destroy(Regionale $regionale)
     {
         $regionale->delete();
 
-        return redirect()->route('regionales.index')
-            ->with('success', 'Regional eliminada exitosamente.');
+        Alert::success('Muy Bien', 'Regional eliminada exitosamente.');
+
+        return redirect()->route('regionales.index');
     }
 }

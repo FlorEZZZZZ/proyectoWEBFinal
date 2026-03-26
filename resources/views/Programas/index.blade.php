@@ -33,29 +33,22 @@
                             <td>{{ $programa->Codigo }}</td>
                             <td>{{ $programa->Denominacion }}</td>
                             <td>{{ $programa->Observaciones ?? '-' }}</td>
-
-                            {{-- Ficha de Caracterización --}}
                             <td>
                                 @if ($programa->fichadecaracterizacion)
-                                    Ficha #{{ $programa->fichadecaracterizacion->NIS }}
-                                    <br>
-                                    <small>{{ $programa->fichadecaracterizacion->Denominacion }}</small>
+                                    Ficha #{{ $programa->fichadecaracterizacion->Codigo }}
+                                    <br><small>{{ $programa->fichadecaracterizacion->Denominacion }}</small>
                                 @else
-                                    <span class="badge badge-danger">N/A</span>
+                                    <span class="badge badge-secondary">N/A</span>
                                 @endif
                             </td>
-                            {{-- Contador de Aprendices --}}
                             <td>
                                 <span class="badge badge-info">{{ $programa->aprendices_count }} aprendices</span>
                             </td>
-
                             <td>
-                                <a href="{{ route('programas.show', $programa->NIS) }}" class="btn btn-sm btn-info"
-                                    title="Ver">
+                                <a href="{{ route('programas.show', $programa->NIS) }}" class="btn btn-sm btn-info" title="Ver">
                                     <i class="fas fa-eye"></i>
                                 </a>
-                                <a href="{{ route('programas.edit', $programa->NIS) }}" class="btn btn-sm btn-warning"
-                                    title="Editar">
+                                <a href="{{ route('programas.edit', $programa->NIS) }}" class="btn btn-sm btn-warning" title="Editar">
                                     <i class="fas fa-edit"></i>
                                 </a>
                                 <form action="{{ route('programas.destroy', $programa->NIS) }}" method="POST"
@@ -87,41 +80,26 @@
 @include('sweetalert::alert')
 
 @section('js')
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    <script>
-        document.addEventListener("DOMContentLoaded", function() {
-            // Confirmación para eliminar
-            document.querySelectorAll('.form-eliminar').forEach(form => {
-                form.addEventListener('submit', function(e) {
-                    e.preventDefault();
-
-                    Swal.fire({
-                        title: '¿Estás seguro?',
-                        text: "¡No podrás revertir esto!",
-                        icon: 'warning',
-                        showCancelButton: true,
-                        confirmButtonColor: '#d33',
-                        cancelButtonColor: '#3085d6',
-                        confirmButtonText: 'Sí, eliminar',
-                        cancelButtonText: 'Cancelar'
-                    }).then((result) => {
-                        if (result.isConfirmed) {
-                            form.submit();
-                        }
-                    });
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        document.querySelectorAll('.form-eliminar').forEach(form => {
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                Swal.fire({
+                    title: '¿Estás seguro?',
+                    text: "¡No podrás revertir esto!",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#d33',
+                    cancelButtonColor: '#3085d6',
+                    confirmButtonText: 'Sí, eliminar',
+                    cancelButtonText: 'Cancelar'
+                }).then((result) => {
+                    if (result.isConfirmed) form.submit();
                 });
             });
-
-            // Mostrar mensaje de éxito si existe
-            @if (session('success'))
-                Swal.fire({
-                    icon: 'success',
-                    title: '¡Éxito!',
-                    text: '{{ session('success') }}',
-                    timer: 3000,
-                    showConfirmButton: false
-                });
-            @endif
         });
-    </script>
+    });
+</script>
 @stop

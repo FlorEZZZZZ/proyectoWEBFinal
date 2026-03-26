@@ -19,16 +19,17 @@
                     @csrf
 
                     <div class="card-body">
+
                         <div class="form-group">
                             <label>Descripción *</label>
                             <input type="text" name="Descripcion"
                                 class="form-control @error('Descripcion') is-invalid @enderror"
                                 value="{{ old('Descripcion') }}" required>
-
                             @error('Descripcion')
                                 <span class="invalid-feedback">{{ $message }}</span>
                             @enderror
                         </div>
+
                     </div>
 
                     <div class="card-footer d-flex justify-content-between">
@@ -42,25 +43,25 @@
 @stop
 
 @section('js')
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    <script>
-        document.addEventListener("DOMContentLoaded", function() {
-            document.querySelectorAll('.form-guardar').forEach(form => {
-                form.addEventListener('submit', function(e) {
-                    if (!form.checkValidity()) return;
-                    e.preventDefault();
-                    Swal.fire({
-                        title: '¿Deseas guardar?',
-                        text: "Se registrará el nuevo rol administrativo.",
-                        icon: 'question',
-                        showCancelButton: true,
-                        confirmButtonText: 'Sí, guardar',
-                        cancelButtonText: 'Cancelar'
-                    }).then((result) => {
-                        if (result.isConfirmed) form.submit();
-                    });
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        document.querySelectorAll('.form-guardar').forEach(form => {
+            form.addEventListener('submit', function(e) {
+                if (!form.checkValidity()) return;
+                e.preventDefault();
+                Swal.fire({
+                    title: '¿Deseas guardar?',
+                    text: "Se registrará el nuevo rol administrativo.",
+                    icon: 'question',
+                    showCancelButton: true,
+                    confirmButtonText: 'Sí, guardar',
+                    cancelButtonText: 'Cancelar'
+                }).then((result) => {
+                    if (result.isConfirmed) form.submit();
                 });
             });
         });
-    </script>
+    });
+</script>
 @stop

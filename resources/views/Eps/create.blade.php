@@ -22,57 +22,41 @@
                     <div class="card-body">
 
                         <div class="form-group">
-                            <label for="numdoc">Número Documento *</label>
-                            <input type="number" class="form-control @error('numdoc') is-invalid @enderror" id="numdoc"
-                                name="numdoc" value="{{ old('numdoc') }}" required>
-
-                            @error('numdoc')
-                                <span class="invalid-feedback">
-                                    {{ $message }}
-                                </span>
+                            <label>Número Documento *</label>
+                            <input type="number" class="form-control @error('NumDoc') is-invalid @enderror"
+                                name="NumDoc" value="{{ old('NumDoc') }}" required>
+                            @error('NumDoc')
+                                <span class="invalid-feedback">{{ $message }}</span>
                             @enderror
                         </div>
 
                         <div class="form-group">
-                            <label for="denominacion">Denominación *</label>
-                            <input type="text" class="form-control @error('denominacion') is-invalid @enderror"
-                                id="denominacion" name="denominacion" value="{{ old('denominacion') }}" required>
-
-                            @error('denominacion')
-                                <span class="invalid-feedback">
-                                    {{ $message }}
-                                </span>
+                            <label>Denominación *</label>
+                            <input type="text" class="form-control @error('Denominacion') is-invalid @enderror"
+                                name="Denominacion" value="{{ old('Denominacion') }}" required>
+                            @error('Denominacion')
+                                <span class="invalid-feedback">{{ $message }}</span>
                             @enderror
                         </div>
 
                         <div class="form-group">
-                            <label for="observaciones">Observaciones *</label>
-                            <textarea class="form-control @error('observaciones') is-invalid @enderror" id="observaciones" name="observaciones"
-                                rows="3" required>{{ old('observaciones') }}</textarea>
-
-                            @error('observaciones')
-                                <span class="invalid-feedback">
-                                    {{ $message }}
-                                </span>
+                            <label>Observaciones</label>
+                            <textarea class="form-control @error('Observaciones') is-invalid @enderror"
+                                name="Observaciones" rows="3">{{ old('Observaciones') }}</textarea>
+                            @error('Observaciones')
+                                <span class="invalid-feedback">{{ $message }}</span>
                             @enderror
                         </div>
 
                     </div>
 
                     <div class="card-footer d-flex justify-content-between">
-                        <a href="{{ route('eps.index') }}" class="btn btn-secondary">
-                            Cancelar
-                        </a>
-
-                        <button type="submit" class="btn btn-primary">
-                            Guardar EPS
-                        </button>
+                        <a href="{{ route('eps.index') }}" class="btn btn-secondary">Cancelar</a>
+                        <button type="submit" class="btn btn-primary">Guardar EPS</button>
                     </div>
 
                 </form>
-
             </div>
-
         </div>
     </div>
 

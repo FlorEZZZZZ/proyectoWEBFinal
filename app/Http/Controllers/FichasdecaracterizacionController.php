@@ -28,6 +28,7 @@ class FichasdecaracterizacionController extends Controller
     public function create()
     {
         Log::info('Formulario create Ficha abierto');
+
         return view('Fichas.create');
     }
 
@@ -44,7 +45,7 @@ class FichasdecaracterizacionController extends Controller
             'Cupo' => 'required|integer|min:1',
             'FechaInicio' => 'required|date',
             'FechaFin' => 'required|date|after:FechaInicio',
-            'Observaciones' => 'nullable|string',
+            'Observaciones' => 'nullable|string'
         ]);
 
         $ficha = Fichadecaracterizacion::create($data);
@@ -94,7 +95,7 @@ class FichasdecaracterizacionController extends Controller
             'Cupo' => 'required|integer|min:1',
             'FechaInicio' => 'required|date',
             'FechaFin' => 'required|date|after_or_equal:FechaInicio',
-            'Observaciones' => 'nullable|string',
+            'Observaciones' => 'nullable|string'
         ]);
 
         $Ficha->update($data);
